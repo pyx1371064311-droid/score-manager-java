@@ -20,3 +20,4 @@ Eclipse, JDK 8
 
 ## 폴더 설명
 - screenshot : 프로그램 실행 화면 캡처
+- video : 프로그램 시연 영상
