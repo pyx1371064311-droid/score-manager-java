@@ -112,6 +112,8 @@ public class ScoreManager extends JFrame {
         JButton btnUpdate = new JButton("수정 / 修改");
         JButton btnDel = new JButton("삭제 / 删除");
         JButton btnSortAvg = new JButton("평균점 정렬 / 按平均分排序");
+        JButton btnSortAvgDesc = new JButton("평균점 내림차순 / 平均分降序");
+        JButton btnSortAvgAsc = new JButton("평균점 오름차순 / 平均分升序");
         JButton btnStat = new JButton("통계 / 成绩统计");
         JButton btnClear = new JButton("입력 초기화 / 清空输入");
         btnPanel.add(btnAdd);
