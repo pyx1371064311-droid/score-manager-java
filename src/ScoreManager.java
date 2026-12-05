@@ -120,6 +120,8 @@ public class ScoreManager extends JFrame {
         btnPanel.add(btnUpdate);
         btnPanel.add(btnDel);
         btnPanel.add(btnSortAvg);
+        btnPanel.add(btnSortAvgDesc);
+        btnPanel.add(btnSortAvgAsc);
         btnPanel.add(btnStat);
         btnPanel.add(btnClear);
 
