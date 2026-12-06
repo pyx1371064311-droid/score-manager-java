@@ -103,9 +103,6 @@ public class ScoreManager extends JFrame {
         inputPanel.add(new JLabel("수학 / 数学"));
         tfMath = new JTextField();
         inputPanel.add(tfMath);
-        inputPanel.add(new JLabel("총점 / 总分"));
-        tfMath = new JTextField();
-        inputPanel.add(tfMath);
         // 버튼 패널 按钮面板
         JPanel btnPanel = new JPanel();
         JButton btnAdd = new JButton("추가 / 添加");
