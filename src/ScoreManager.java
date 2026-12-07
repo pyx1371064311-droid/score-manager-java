@@ -93,12 +93,15 @@ public class ScoreManager extends JFrame {
     private DefaultTableModel tableModel;
     private JTable table;
     private JTextField tfId, tfName, tfKor, tfEng, tfMath, tfSearch, tfTotalView;
+    // ===== 추가：통계 라벨｜新增统计显示标签 =====
+    private JLabel lblCount, lblAllTotal, lblAllAvg;
+
     private final String FILE_NAME = "score.txt";
 
     public ScoreManager() {
         setTitle("학생 성적 관리 시스템 / 学生成绩管理系统");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(820, 700);
+        setSize(860, 740);
         setLocationRelativeTo(null);
         scoreList = new Vector<>();
         loadFromFile();
@@ -112,8 +115,7 @@ public class ScoreManager extends JFrame {
         // ===== 입력 패널：각 항목 한줄씩｜每个字段单独一行 =====
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
-
-        // ========= 已修改：标题居中 + 放大字体 =========
+        // ========= 标题居中 + 放大字体 =========
         TitledBorder titleBorder = BorderFactory.createTitledBorder("학생 정보 입력 / 学生信息录入");
         titleBorder.setTitleJustification(TitledBorder.CENTER);
         titleBorder.setTitleFont(new Font("Dialog", Font.BOLD, 16));
@@ -173,12 +175,16 @@ public class ScoreManager extends JFrame {
         JButton btnSortDesc = new JButton("평균점 정렬 / 降序");
         JButton btnSortAsc = new JButton("평균점 정렬 / 升序");
         JButton btnClear = new JButton("초기화 / 清空");
+        // ===== 새 버튼 추가｜新增按钮：전체 데이터 초기화｜全部清空数据 =====
+        JButton btnClearAllData = new JButton("전체비우기 / 清空全部数据");
+
         btnPanel.add(btnAdd);
         btnPanel.add(btnUpdate);
         btnPanel.add(btnDelete);
         btnPanel.add(btnSortDesc);
         btnPanel.add(btnSortAsc);
         btnPanel.add(btnClear);
+        btnPanel.add(btnClearAllData);
 
         // 검색 패널｜搜索面板
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -190,13 +196,28 @@ public class ScoreManager extends JFrame {
         searchPanel.add(btnSearch);
         searchPanel.add(btnShowAll);
 
+        // ===== 통계 패널 추가｜新增统计面板 =====
+        JPanel statPanel = new JPanel(new FlowLayout(FlowLayout.LEFT,15,4));
+        statPanel.setBorder(BorderFactory.createTitledBorder("통계정보 / 统计信息"));
+        lblCount = new JLabel("학생수：0 명｜学生数：0人");
+        lblAllTotal = new JLabel("전체총점：0｜全班总分：0");
+        lblAllAvg = new JLabel("전체평균：0.00｜全班平均分：0.00");
+        statPanel.add(lblCount);
+        statPanel.add(lblAllTotal);
+        statPanel.add(lblAllAvg);
+
         // 전체 배치｜整体布局
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.add(inputPanel, BorderLayout.NORTH);
         topPanel.add(btnPanel, BorderLayout.CENTER);
         topPanel.add(searchPanel, BorderLayout.SOUTH);
+
+        JPanel wholeTop = new JPanel(new BorderLayout());
+        wholeTop.add(topPanel,BorderLayout.NORTH);
+        wholeTop.add(statPanel,BorderLayout.SOUTH);
+
         getContentPane().setLayout(new BorderLayout());
-        getContentPane().add(topPanel, BorderLayout.NORTH);
+        getContentPane().add(wholeTop, BorderLayout.NORTH);
         getContentPane().add(scrollPane, BorderLayout.CENTER);
 
         // ===== 이벤트 바인딩｜绑定事件 =====
@@ -204,6 +225,7 @@ public class ScoreManager extends JFrame {
         tfKor.addActionListener(e -> calcTotalOnInput());
         tfEng.addActionListener(e -> calcTotalOnInput());
         tfMath.addActionListener(e -> calcTotalOnInput());
+
         btnAdd.addActionListener(e -> addStudent());
         btnUpdate.addActionListener(e -> updateStudent());
         btnDelete.addActionListener(e -> deleteStudent());
@@ -212,6 +234,8 @@ public class ScoreManager extends JFrame {
         btnClear.addActionListener(e -> clearInput());
         btnSearch.addActionListener(e -> searchByName());
         btnShowAll.addActionListener(e -> showAll());
+        // ===== 새 이벤트｜新增事件：清空全部数据 =====
+        btnClearAllData.addActionListener(e -> clearAllData());
 
         // 테이블 클릭 데이터 채우기｜点击表格回填数据
         table.addMouseListener(new MouseAdapter() {
@@ -229,6 +253,7 @@ public class ScoreManager extends JFrame {
             }
         });
         refreshTable();
+        updateStat(); // 최초 통계 갱신｜初始化统计
     }
 
     // 총점 계산 메소드｜计算总分
@@ -247,6 +272,36 @@ public class ScoreManager extends JFrame {
         }
     }
 
+    // ===== 점수 유효성 검사(0~100)｜分数校验0‑100 新增메서드 =====
+    private boolean isValidScore(int score){
+        return score >=0 && score <=100;
+    }
+
+    // ===== 통계 갱신｜更新统计信息 新增메서드 =====
+    private void updateStat(){
+        int count = scoreList.size();
+        int sumTotal =0;
+        for(StudentScore s : scoreList){
+            sumTotal += s.getTotal();
+        }
+        double avgAll = count ==0 ? 0.0 : (double)sumTotal / count /3.0;
+        lblCount.setText("학생수："+count+" 명｜学生数："+count+"人");
+        lblAllTotal.setText("전체총점："+sumTotal+"｜全班总分："+sumTotal);
+        lblAllAvg.setText(String.format("전체평균：%.2f｜全班平均分：%.2f",avgAll,avgAll));
+    }
+
+    // ===== 전체 데이터 삭제｜清空全部数据 新增메서드 =====
+    private void clearAllData(){
+        int res = JOptionPane.showConfirmDialog(this,"정말 모든 데이터를 지우시겠습니까?\n确定要删除全部学生数据吗?","확인｜确认",JOptionPane.YES_NO_OPTION);
+        if(res == JOptionPane.YES_OPTION){
+            scoreList.clear();
+            saveToFile();
+            refreshTable();
+            clearInput();
+            updateStat();
+        }
+    }
+
     // 테이블 갱신｜刷新表格
     private void refreshTable() {
         tableModel.setRowCount(0);
@@ -261,6 +316,7 @@ public class ScoreManager extends JFrame {
             row.add(String.format("%.2f", s.getAvg()));
             tableModel.addRow(row);
         }
+        updateStat(); // 테이블 갱신시 통계도 갱신｜刷新同时更新统计
     }
 
     // 파일 불러오기｜读取文件
@@ -295,6 +351,20 @@ public class ScoreManager extends JFrame {
             int k = Integer.parseInt(tfKor.getText().trim());
             int e = Integer.parseInt(tfEng.getText().trim());
             int m = Integer.parseInt(tfMath.getText().trim());
+
+            // ===== 추가：점수 범위 검사｜分数范围校验 =====
+            if(!isValidScore(k) || !isValidScore(e) || !isValidScore(m)){
+                JOptionPane.showMessageDialog(this,"점수는 0~100 사이만 가능합니다\n成绩必须在0‑100之间");
+                return;
+            }
+            // ===== 추가：학번 중복검사｜学号重复校验 =====
+            for(StudentScore s : scoreList){
+                if(s.getId().equals(id)){
+                    JOptionPane.showMessageDialog(this,"이미 존재하는 학번입니다\n该学号已经存在！");
+                    return;
+                }
+            }
+
             scoreList.add(new StudentScore(id, name, k, e, m));
             refreshTable();
             saveToFile();
@@ -313,6 +383,13 @@ public class ScoreManager extends JFrame {
             int k = Integer.parseInt(tfKor.getText().trim());
             int e = Integer.parseInt(tfEng.getText().trim());
             int m = Integer.parseInt(tfMath.getText().trim());
+
+            // ===== 점수 범위 검사｜分数校验 =====
+            if(!isValidScore(k) || !isValidScore(e) || !isValidScore(m)){
+                JOptionPane.showMessageDialog(this,"점수는 0~100 사이만 가능합니다\n成绩必须在0‑100之间");
+                return;
+            }
+
             boolean find = false;
             for (StudentScore s : scoreList) {
                 if (s.getId().equals(id)) {
