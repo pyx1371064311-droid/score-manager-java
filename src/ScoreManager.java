@@ -3,6 +3,7 @@ import java.awt.event.*;
 import java.io.*;
 import java.util.*;
 import javax.swing.*;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.*;
 
 public class ScoreManager extends JFrame {
@@ -99,7 +100,6 @@ public class ScoreManager extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(820, 700);
         setLocationRelativeTo(null);
-
         scoreList = new Vector<>();
         loadFromFile();
 
@@ -112,9 +112,13 @@ public class ScoreManager extends JFrame {
         // ===== 입력 패널：각 항목 한줄씩｜每个字段单独一行 =====
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
-        inputPanel.setBorder(BorderFactory.createTitledBorder("학생 정보 입력 / 学生信息录入"));
+
+        // ========= 已修改：标题居中 + 放大字体 =========
+        TitledBorder titleBorder = BorderFactory.createTitledBorder("학생 정보 입력 / 学生信息录入");
+        titleBorder.setTitleJustification(TitledBorder.CENTER);
+        titleBorder.setTitleFont(new Font("Dialog", Font.BOLD, 16));
         inputPanel.setBorder(BorderFactory.createCompoundBorder(
-                inputPanel.getBorder(),
+                titleBorder,
                 BorderFactory.createEmptyBorder(6, 8, 6, 8)
         ));
 
@@ -169,7 +173,6 @@ public class ScoreManager extends JFrame {
         JButton btnSortDesc = new JButton("평균점 정렬 / 降序");
         JButton btnSortAsc = new JButton("평균점 정렬 / 升序");
         JButton btnClear = new JButton("초기화 / 清空");
-
         btnPanel.add(btnAdd);
         btnPanel.add(btnUpdate);
         btnPanel.add(btnDelete);
@@ -192,7 +195,6 @@ public class ScoreManager extends JFrame {
         topPanel.add(inputPanel, BorderLayout.NORTH);
         topPanel.add(btnPanel, BorderLayout.CENTER);
         topPanel.add(searchPanel, BorderLayout.SOUTH);
-
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(topPanel, BorderLayout.NORTH);
         getContentPane().add(scrollPane, BorderLayout.CENTER);
@@ -202,7 +204,6 @@ public class ScoreManager extends JFrame {
         tfKor.addActionListener(e -> calcTotalOnInput());
         tfEng.addActionListener(e -> calcTotalOnInput());
         tfMath.addActionListener(e -> calcTotalOnInput());
-
         btnAdd.addActionListener(e -> addStudent());
         btnUpdate.addActionListener(e -> updateStudent());
         btnDelete.addActionListener(e -> deleteStudent());
