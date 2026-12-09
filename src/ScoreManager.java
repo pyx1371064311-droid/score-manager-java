@@ -7,7 +7,7 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.*;
 
 public class ScoreManager extends JFrame {
-    // 내부 클래스：학생 성적 ｜内部类：学生成绩实体
+    // 내부 클래스：학생 성적 ｜内部类：学生成绩的实体
     static class StudentScore {
         private String id;
         private String name;
