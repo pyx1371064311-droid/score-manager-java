@@ -73,18 +73,22 @@ StudentScore（内部类）：学生实体，保存学号、姓名、语文、�
 
 - JFrame ,  JPanel ,  JTextField ,  JButton ,  JTable  등 컴포넌트 사용，BorderLayout、BoxLayout、FlowLayout 혼합 배치하고 각 라벨·버튼에 한중 양문 텍스트 설정。
   使用 JFrame 、 JPanel 、 JTextField 、 JButton 、 JTable 组件；混合BorderLayout、BoxLayout、FlowLayout布局；所有标签按钮设置中韩双语文字。
+  
 2 이벤트 처리 / 事件绑定
   
 - 람다 표현식으로 각 버튼에 액션 이벤트 연결；테이블 마우스 클릭 이벤트로 입력칸에 데이터 채우기。
   使用lambda绑定按钮动作事件；表格鼠标点击事件实现数据回填表单。
+  
 3 테이블 모델 /表格模型
   
 - DefaultTableModel 로 테이블 데이터 관리，데이터 변경 시  setRowCount(0)  후 재추가하여 화면 갱신。
   DefaultTableModel 维护表格，数据变化时清空行再重新添加实现刷新。
+  
 4 파일 입출력 / 文件读写
   
 - 저장 형식： 학번|이름|국어|영어|수학 ， |  기호로 각 필드 구분。파일이 없을 경우 예외를 무시하고 새로 생성。
   存储格式： 学号|姓名|语文|英语|数学 ，竖线分割字段；文件不存在捕获异常，自动新建。
+  
 5 비즈니스 로직 & 예외처리 /业务逻辑与异常处理
   
 - 점수 범위 검증 0~100 /校验分数0‑100
